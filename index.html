@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Follow one hardware wallet order from a review link through a second creator’s code. Compare commissions, refunds and the weekly renewal decision using a fictional ledger.">
+<title>One Order, Two Creators · Mehmet Emin Mayda</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="again" viewBox="0 0 24 24"><path d="M4 5v6h6M4.4 11a8 8 0 1 1 1 6"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-7 2-2 2a4 4 0 0 0 6 6l2-2m2-4 2-2a4 4 0 0 0-6-6l-2 2"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="M3 4v7l10 10 8-8L11 3H4Z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+ <symbol id="basket" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+  <div class="identity"><span class="logo" aria-hidden="true"></span>Mehmet Emin Mayda<span class="divider">/</span><span class="topic">Creator partnerships</span></div>
+  <div class="tools"><span class="fiction">Fictional data</span><button id="reset"><svg aria-hidden="true"><use href="#again"/></svg>Reset</button></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div>
+    <p class="eyebrow">Hardware wallets <i></i> Interactive case study</p>
+    <h1 id="title">One order, <span>two creators.</span></h1>
+    <p class="intro">A buyer finds a wallet through Ada’s review and uses Ben’s code at checkout. Who earns the commission? What if the wallet comes back?</p>
+  </div>
+  <svg class="art" viewBox="0 0 345 204" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="violet" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#ad99ff"/><stop offset=".65" stop-color="#7c57ff"/><stop offset="1" stop-color="#5130c4"/></linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2=".66" y2="1"><stop stop-color="#504f5c"/><stop offset=".42" stop-color="#22222c"/><stop offset="1" stop-color="#11111b"/></linearGradient>
+    <linearGradient id="glint" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
+    <filter id="shadow" color-interpolation-filters="sRGB" x="-45%" y="-40%" width="200%" height="220%"><feDropShadow dx="-1" dy="8" stdDeviation="7" flood-color="#1c1344" flood-opacity=".22"/></filter>
+    <clipPath id="cut"><rect width="174" height="109" rx="10"/></clipPath>
+    <path id="wave" d="M-18 78C28 26 60 135 98 52S165 78 201 2" fill="none"/>
+    <g id="arcs" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M0 0q3 4 0 8M3 -2q5 6 0 12M6 -4q7 8 0 16M9 -6q9 10 0 20"/></g>
+   </defs>
+   <g fill="none" stroke-width="1.6" stroke-dasharray="4 5"><path d="M23 57C98 67 36 181 153 151" stroke="#9075ff"/><path d="M305 152C360 53 258 50 255 108" stroke="#169176"/></g>
+   <g transform="translate(110 13) rotate(13)" filter="url(#shadow)">
+    <rect width="174" height="109" rx="10" y="3" fill="#4327a8"/>
+    <rect width="174" height="109" rx="10" fill="url(#violet)" stroke="url(#glint)"/>
+    <g clip-path="url(#cut)" fill="none" stroke="#dbd5ff" opacity=".5">
+      <circle cx="50" cy="109" r="21"/><circle cx="50" cy="109" r="26"/><circle cx="50" cy="109" r="31"/><circle cx="50" cy="109" r="36"/><circle cx="50" cy="109" r="41"/><circle cx="50" cy="109" r="46"/><circle cx="50" cy="109" r="51"/><circle cx="50" cy="109" r="56"/><circle cx="50" cy="109" r="61"/><circle cx="50" cy="109" r="66"/><circle cx="50" cy="109" r="71"/><circle cx="50" cy="109" r="76"/><circle cx="50" cy="109" r="81"/><circle cx="50" cy="109" r="86"/><circle cx="50" cy="109" r="91"/><circle cx="50" cy="109" r="96"/><circle cx="50" cy="109" r="101"/><circle cx="50" cy="109" r="106"/><circle cx="50" cy="109" r="111"/>
+    </g>
+    <use href="#arcs" x="145" y="19" color="#fff"/>
+   </g>
+   <g transform="translate(63 78) rotate(-12)" filter="url(#shadow)">
+    <rect width="174" height="109" rx="10" y="3" fill="#0e0e17"/>
+    <rect width="174" height="109" rx="10" fill="url(#graphite)" stroke="url(#glint)"/>
+    <g clip-path="url(#cut)" stroke="#8cf8d3" stroke-width=".85">
+    <use href="#wave" y="-14" opacity="0.28"/><use href="#wave" y="-10.45" opacity="0.31"/><use href="#wave" y="-6.9" opacity="0.34"/><use href="#wave" y="-3.3500000000000014" opacity="0.38"/><use href="#wave" y="0.1999999999999993" opacity="0.41"/><use href="#wave" y="3.75" opacity="0.44"/><use href="#wave" y="7.299999999999997" opacity="0.47"/><use href="#wave" y="10.849999999999998" opacity="0.50"/><use href="#wave" y="14.399999999999999" opacity="0.54"/><use href="#wave" y="17.95" opacity="0.57"/><use href="#wave" y="21.5" opacity="0.60"/><use href="#wave" y="25.049999999999997" opacity="0.63"/><use href="#wave" y="28.599999999999994" opacity="0.66"/><use href="#wave" y="32.15" opacity="0.70"/><use href="#wave" y="35.699999999999996" opacity="0.73"/><use href="#wave" y="39.25" opacity="0.76"/><use href="#wave" y="42.8" opacity="0.79"/><use href="#wave" y="46.349999999999994" opacity="0.82"/><use href="#wave" y="49.9" opacity="0.86"/><use href="#wave" y="53.45" opacity="0.89"/><use href="#wave" y="57" opacity="0.92"/><use href="#wave" y="60.55" opacity="0.95"/>
+    </g>
+    <path d="M15 27l6-13h6l-6 13zm9 0 6-13h6l-6 13z" fill="#fff"/>
+    <use href="#arcs" x="144" y="17" color="#eee"/>
+   </g>
+   <g stroke-width="2"><circle cx="26" cy="54" r="21" fill="#eee9ff" stroke="#d7ccff"/><circle cx="301" cy="152" r="21" fill="#d4f9ea" stroke="#a4e8d4"/></g>
+   <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"><use href="#link" x="12" y="40" width="28" height="28" stroke="#5c3bd4"/><use href="#code" x="289" y="140" width="24" height="24" stroke="#066753"/></g>
+  </svg>
+</section>
+<div class="boards">
+  <section class="panel path" aria-labelledby="trace">
+    <div class="paneltop"><h2 id="trace">Follow the order</h2><span class="mono">#1042</span></div>
+    <ol class="events">
+      <li><span class="circle a"><svg aria-hidden="true"><use href="#link"/></svg></span><div><strong>Ada’s review link</strong><p>The buyer clicks through from a mining channel.</p></div><span class="when">Day 1</span></li>
+      <li><span class="circle b"><svg aria-hidden="true"><use href="#code"/></svg></span><div><strong>Ben’s code <code>BEN10</code></strong><p>A newsletter code takes $10 off the $100 wallet.</p></div><span class="when">Day 3</span></li>
+      <li><span class="circle c"><svg aria-hidden="true"><use href="#basket"/></svg></span><div><strong id="event">Buyer pays $90</strong><p id="eventNote">One checkout records both referrals.</p></div><span class="when" id="when">Day 3</span></li>
+    </ol>
+    <fieldset><legend>Order status</legend><div class="switches stages">
+      <label><input type="radio" name="stage" value="paid" checked><span>Paid</span></label>
+      <label><input type="radio" name="stage" value="requested"><span>Return open</span></label>
+      <label><input type="radio" name="stage" value="refunded"><span>Refunded</span></label>
+      <label><input type="radio" name="stage" value="kept"><span>Kept</span></label>
+    </div></fieldset>
+  </section>
+  <section class="panel outcome" aria-labelledby="rule">
+    <div class="paneltop"><h2 id="rule">Who gets credit?</h2><span class="mono">10% rate</span></div>
+    <fieldset><legend class="sr">Credit rule</legend><div class="switches rules">
+      <label><input type="radio" name="policy" value="link"><span>Link wins</span></label>
+      <label><input type="radio" name="policy" value="code" checked><span>Code wins</span></label>
+      <label><input type="radio" name="policy" value="split"><span>Split 50/50</span></label>
+    </div></fieldset>
+    <div class="total"><div><div class="cap" id="commissionLabel">Commission on hold</div><strong id="commission">$9.00</strong></div><span id="basis">$90 × 10%</span></div>
+    <div class="bar" aria-hidden="true"><b id="ab"></b><b id="bb"></b></div>
+    <div class="amounts"><span><i class="dot ada"></i>Ada <strong id="aPay">$0.00</strong></span><span><i class="dot ben"></i>Ben <strong id="bPay">$9.00</strong></span></div>
+    <p id="explain"></p>
+  </section>
+</div>
+<p class="sr" id="spoken" role="status"></p>
+<div class="tip"><span aria-hidden="true">↳</span><p><strong>Try it.</strong> Switch between “Kept” and “Refunded” to see Ben’s renewal decision change. Then split the credit.</p></div>
+<section class="weekly" aria-labelledby="weekly">
+  <div class="weekhead"><div><p class="eyebrow">Weekly review <i></i> 20 orders</p><h2 id="weekly">Who earns another week?</h2></div>
+  <button id="download"><svg aria-hidden="true"><use href="#down"/></svg>Download ledger <small>CSV</small></button></div>
+  <p class="context" id="context"></p>
+  <div class="sheet">
+    <table><caption class="sr">Order credit and weekly contribution by partner in US dollars</caption>
+      <thead><tr><th scope="col">This week</th><th scope="col"><i class="dot ada"></i>Ada</th><th scope="col"><i class="dot ben"></i>Ben</th><th scope="col">Total</th></tr></thead>
+      <tbody id="figures"></tbody>
+    </table>
+    <div class="verdict">
+      <div class="eyebrow">Renewal decision</div>
+      <h3 id="call"></h3><p id="why"></p>
+      <label class="slider" for="fee">Ben’s weekly fee <output id="feeLabel" for="fee">$180</output></label>
+      <input id="fee" type="range" min="0" max="300" step="1" value="180">
+      <div class="rangeEnds"><span>$0</span><span>$300</span></div>
+      <p id="limit"></p>
+    </div>
+  </div>
+  <aside class="sensitivity" aria-labelledby="swingTitle">
+    <div><h3 id="swingTitle">Can one order change the call?</h3><p id="swingNote"></p></div>
+    <div class="compare"><div id="keepCase"><span>Ben · Kept</span><strong id="keepValue"></strong></div>
+    <div id="returnCase"><span>Ben · Refunded</span><strong id="returnValue"></strong></div></div>
+  </aside>
+  <p class="sub">Split credit assigns half the order and its costs to each creator. An open order stays outside the weekly result until it closes.</p>
+</section>
+<section class="notes" aria-label="Partner communication and method">
+  <details open><summary>What I’d tell the creators</summary><div class="inside">
+    <p id="partnerNote"></p>
+    <p><strong>Before launch</strong> · Agree on the credit rule and refund window in writing. Give each partner a unique link and code, check the disclosure and test a checkout. Keep the original agreement for every existing order.</p>
+    <p><strong>Next week</strong> · Test a review without a competing coupon against a similar placement. Track retained orders per 1,000 visits and margin after fees. An assist tells us where someone clicked. It can’t tell us whether they would have bought anyway.</p>
+  </div></details>
+  <details><summary>How the numbers work</summary><div class="inside">
+    <p>All 20 wallets sell for $90 after a discount. Nineteen orders have one source each. Ada has seven kept and one refunded. Ben has seven kept and four refunded. Only order #1042 has both signals. The CSV uses one row per order plus one row for weekly fees.</p>
+    <p>Each kept order contributes $27 before the weekly fee. That’s $90 less $54 for the product and fulfilment and $9 commission. A full refund recovers the inventory and costs $8 to process. This example settles commission after the return window, so a refund releases the hold before any payout.</p>
+    <p>Ada’s placement costs $110 per week. Ben starts at $180. The break-even fee equals the contribution before that placement fee. I’d keep a profitable placement for a further test and renegotiate a loss. The calculation excludes taxes, fixed overhead and lifetime value.</p>
+    <p>This independent exercise uses fictional creators, orders, timing, prices and terms. Tangem’s <a href="https://tangem.com/en/affiliates/" target="_blank" rel="noopener noreferrer">affiliate page</a> describes links, codes and cancellation checks. Its <a href="https://tangem.com/docs/en/refund-policy.pdf" target="_blank" rel="noopener noreferrer">return policy</a> distinguishes a request from an approved refund. The three credit rules here are hypothetical.</p>
+  </div></details>
+</section>
+</main>
+<footer><span>Mehmet Emin Mayda</span><span>Independent work sample · Fictional data · USD</span></footer>
+<noscript>Enable JavaScript for the interactive order ledger.</noscript>
+</div>
+</body></html>

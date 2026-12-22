@@ -1,0 +1,55 @@
+'use strict';
+const assert=require('node:assert/strict');
+const L=require('./model');
+let count=0;
+for (const stage of ['paid','requested','refunded','kept']) for(const rule of ['link','code','split']) for(let fee=0;fee<=300;fee++){
+  const m=L.run(stage,rule,fee), a=m.partners[0], b=m.partners[1], f=m.focus;
+  const kept=Number(stage==='kept'),returned=Number(stage==='refunded'),closed=kept+returned;
+  const x=rule==='code'?0:rule==='split'?0.5:1;
+  const delta=kept*2700-returned*800;
+  assert.equal(m.orders.length,20);
+  assert.equal(new Set(m.orders.map(o=>o.id)).size,20);
+  assert.equal(m.orders.filter(o=>o.clash).length,1);
+  assert.deepEqual(f.partners.map(p=>p.weight),[x,1-x]);
+  assert.equal(a.contribution,7100+delta*x);
+  assert.equal(b.contribution,15700-fee*100+delta*(1-x));
+  assert.equal(b.ceiling,15700+delta*(1-x));
+  assert.equal(m.contribution,22800-fee*100+delta);
+  assert.equal(m.sales,126000+9000*kept);
+  assert.equal(m.closed,19+closed);
+  assert.equal(a.closed+b.closed,m.closed);
+  assert.equal(a.retained+b.retained,14+kept);
+  assert.equal(a.returned+b.returned,5+returned);
+  assert.equal(a.held+b.held,900*(1-closed));
+  assert.equal(a.due+b.due,12600+900*kept);
+  for (const o of m.orders){
+    const [u,v]=o.partners;
+    assert.equal(u.weight+v.weight,1);
+    assert.equal(u.due+v.due,o.due);
+    assert.equal(u.held+v.held,o.held);
+    assert.equal(u.sales+v.sales,o.paid);
+    assert.equal(u.cost+v.cost,o.cost);
+    assert.equal(u.margin+v.margin,o.paid-o.cost-o.due);
+    assert(o.due+o.held<=900);
+    for(const p of o.partners)for(const field of ['margin','cost','due','held','sales'])assert(Number.isSafeInteger(p[field]));
+  }
+  const [head,...rows]=L.csv(m).trim().split('\r\n').map(line=>line.split(','));
+  assert.equal(rows.length,21);
+  assert.equal(rows.filter(r=>r[1]==='1042').length,1);
+  assert.equal(rows.at(-1)[0],'weekly_fees');
+  assert.equal(new Set(head).size,head.length);
+  assert(rows.every(r=>r.length===head.length));
+  const col=key=>rows.reduce((s,r)=>s+Math.round(100*Number(r[head.indexOf(key)])),0);
+  assert.equal(col('Ada_contribution_usd'),a.contribution);
+  assert.equal(col('Ben_contribution_usd'),b.contribution);
+  assert.equal(col('commission_held_usd'),900*(1-closed));
+  assert.equal(col('refund_usd'),(5+returned)*9000);
+  assert.equal(col('retained_usd')-col('variable_cost_usd')-col('commission_due_usd')-col('Ada_fixed_fee_usd')-col('Ben_fixed_fee_usd'),m.contribution);
+  count++;
+}
+for(const args of [['missing'],['paid','unknown'],['kept','code',-1],['paid','code',1.5],['paid','link',301]])assert.throws(()=>L.run(...args));
+assert.equal(L.run().contribution,4800);
+assert.equal(L.run('kept','code').partners[1].contribution,400);
+assert.equal(L.run('refunded','code').partners[1].contribution,-3100);
+assert.equal(L.run('refunded','split').partners[0].contribution,6700);
+console.log('PASS',count,'order, attribution and weekly fee combinations, including CSV totals. Invalid inputs rejected.');
